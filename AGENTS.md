@@ -66,9 +66,9 @@ Navigate to these files for detailed guidance on specific topics:
 - Clerk setup and configuration
 - Client-side auth hooks (useAuth, useUser, useClerk)
 - Server-side authentication in API routes
-- Middleware setup
 - User metadata management
 - Pre-built Clerk components
+- **⚠️ IMPORTANT**: `middleware.ts` is **DEPRECATED** in Next.js 16.2.6. Use `proxy.ts` instead for authentication middleware.
 
 **When to read**: When implementing authentication, protecting routes, or managing user sessions
 
@@ -188,6 +188,7 @@ Before submitting code, verify:
 - **Database**: PostgreSQL via Neon with Drizzle ORM
 - **Environment**: Use `.env.local` for local development variables
 - **Deployment**: Ready for Vercel, Netlify, or self-hosted
+- **⚠️ CRITICAL**: `middleware.ts` is **DEPRECATED** in Next.js 16.2.6. **NEVER** create or use `middleware.ts`. Use `proxy.ts` instead for authentication and routing logic.
 
 ## Quick Commands
 
