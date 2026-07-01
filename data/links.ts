@@ -22,10 +22,7 @@ interface CreateLinkInput {
   customSlug?: string;
 }
 
-export async function createLink(
-  userId: string,
-  input: CreateLinkInput
-) {
+export async function createLink(userId: string, input: CreateLinkInput) {
   if (!userId) {
     throw new Error('User ID is required');
   }
@@ -56,7 +53,7 @@ interface UpdateLinkInput {
 export async function updateLink(
   userId: string,
   linkId: number,
-  input: UpdateLinkInput
+  input: UpdateLinkInput,
 ) {
   if (!userId) {
     throw new Error('User ID is required');
@@ -91,10 +88,7 @@ export async function updateLink(
   return result[0];
 }
 
-export async function deleteLink(
-  userId: string,
-  linkId: number
-) {
+export async function deleteLink(userId: string, linkId: number) {
   if (!userId) {
     throw new Error('User ID is required');
   }
@@ -107,7 +101,9 @@ export async function deleteLink(
     .limit(1);
 
   if (link.length === 0) {
-    throw new Error('Link not found or you do not have permission to delete it');
+    throw new Error(
+      'Link not found or you do not have permission to delete it',
+    );
   }
 
   const result = await db

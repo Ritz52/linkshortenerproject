@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { useAuth } from '@clerk/nextjs';
-import { useRouter } from 'next/navigation';
-import { SignInButton, SignUpButton } from '@clerk/nextjs';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useEffect } from "react";
+import { useAuth } from "@clerk/nextjs";
+import { useRouter } from "next/navigation";
+import { SignInButton, SignUpButton } from "@clerk/nextjs";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface FeatureProps {
   title: string;
@@ -39,7 +39,7 @@ function LandingPageContent() {
               Shorten Your Links, Amplify Your Reach
             </h1>
             <p className="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-              Create memorable, trackable links in seconds. Monitor clicks, analyze traffic, and share with confidence.
+              Create memorable links in seconds and share with confidence.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <SignUpButton mode="modal">
@@ -68,7 +68,9 @@ function LandingPageContent() {
               <div className="h-4 bg-zinc-700 rounded w-3/4" />
               <div className="h-4 bg-zinc-700 rounded w-1/2" />
               <div className="h-4 bg-zinc-700 rounded w-2/3" />
-              <p className="text-center text-zinc-500 mt-8">Enter any long URL → Get instant short link</p>
+              <p className="text-center text-zinc-500 mt-8">
+                Enter any long URL → Get instant short link
+              </p>
             </div>
           </div>
         </div>
@@ -78,9 +80,12 @@ function LandingPageContent() {
       <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black to-zinc-950">
         <div className="max-w-6xl mx-auto">
           <div className="text-center space-y-4 mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold">Powerful Features</h2>
+            <h2 className="text-4xl sm:text-5xl font-bold">
+              Powerful Features
+            </h2>
             <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
-              Everything you need to create, manage, and track your shortened links
+              Everything you need to create, manage, and track your shortened
+              links
             </p>
           </div>
 
@@ -91,9 +96,9 @@ function LandingPageContent() {
               icon="⚡"
             />
             <FeatureCard
-              title="Click Analytics"
-              description="Track every click in real-time. Understand traffic patterns, geographic locations, and device information."
-              icon="📊"
+              title="Link History"
+              description="Keep a complete history of all your shortened links. Access and manage them anytime."
+              icon="📜"
             />
             <FeatureCard
               title="Customizable Slugs"
@@ -128,8 +133,8 @@ function LandingPageContent() {
               <p className="text-lg text-zinc-400">Free to Start</p>
             </div>
             <div className="space-y-2">
-              <p className="text-5xl font-bold text-purple-400">Real-Time</p>
-              <p className="text-lg text-zinc-400">Click Tracking</p>
+              <p className="text-5xl font-bold text-purple-400">Instant</p>
+              <p className="text-lg text-zinc-400">Link Creation</p>
             </div>
             <div className="space-y-2">
               <p className="text-5xl font-bold text-blue-400">Forever</p>
@@ -145,33 +150,40 @@ function LandingPageContent() {
           <div className="text-center space-y-4 mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold">Perfect For</h2>
             <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
-              Designed for marketers, content creators, and businesses of all sizes
+              Designed for marketers, content creators, and businesses of all
+              sizes
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
             <div className="p-6 border border-zinc-800 rounded-lg hover:border-blue-500 transition-colors">
-              <p className="text-2xl font-bold mb-2">📢 Social Media Marketing</p>
+              <p className="text-2xl font-bold mb-2">
+                📢 Social Media Marketing
+              </p>
               <p className="text-zinc-400">
-                Shorten links for Twitter, Instagram, and TikTok. Track engagement and optimize your campaigns.
+                Shorten links for Twitter, Instagram, and TikTok. Share
+                memorable links across all platforms.
               </p>
             </div>
             <div className="p-6 border border-zinc-800 rounded-lg hover:border-blue-500 transition-colors">
               <p className="text-2xl font-bold mb-2">📧 Email Campaigns</p>
               <p className="text-zinc-400">
-                Make email links cleaner and track click-through rates for better ROI measurement.
+                Make email links cleaner and more professional for better brand
+                consistency.
               </p>
             </div>
             <div className="p-6 border border-zinc-800 rounded-lg hover:border-blue-500 transition-colors">
               <p className="text-2xl font-bold mb-2">🎯 Affiliate Marketing</p>
               <p className="text-zinc-400">
-                Create branded links and monitor performance across different campaigns and channels.
+                Create branded links and monitor performance across different
+                campaigns and channels.
               </p>
             </div>
             <div className="p-6 border border-zinc-800 rounded-lg hover:border-blue-500 transition-colors">
               <p className="text-2xl font-bold mb-2">📱 QR Code Campaigns</p>
               <p className="text-zinc-400">
-                Generate QR codes instantly for print ads, billboards, and packaging with full analytics.
+                Generate QR codes instantly for print ads, billboards, and
+                packaging.
               </p>
             </div>
           </div>
@@ -182,10 +194,11 @@ function LandingPageContent() {
       <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <h2 className="text-5xl sm:text-6xl font-bold">
-            Ready to shorten and track your links?
+            Ready to shorten your links?
           </h2>
           <p className="text-xl text-zinc-400">
-            Join thousands of users creating smarter links today. No credit card required.
+            Join thousands of users creating smarter links today. No credit card
+            required.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <SignUpButton mode="modal">
@@ -225,7 +238,7 @@ export default function Home() {
 
   useEffect(() => {
     if (isLoaded && isSignedIn) {
-      router.push('/dashboard');
+      router.push("/dashboard");
     }
   }, [isLoaded, isSignedIn, router]);
 

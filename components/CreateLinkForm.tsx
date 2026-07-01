@@ -64,7 +64,9 @@ export function CreateLinkForm({ onSuccess }: CreateLinkFormProps) {
           type="url"
           placeholder="https://example.com/long-url"
           value={originalUrl}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setOriginalUrl(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setOriginalUrl(e.target.value)
+          }
           required
           disabled={isLoading}
         />
@@ -78,7 +80,9 @@ export function CreateLinkForm({ onSuccess }: CreateLinkFormProps) {
           type="text"
           placeholder="my-link"
           value={customSlug}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomSlug(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setCustomSlug(e.target.value)
+          }
           disabled={isLoading}
           maxLength={20}
         />
@@ -88,10 +92,7 @@ export function CreateLinkForm({ onSuccess }: CreateLinkFormProps) {
       </div>
 
       <div className="flex justify-end gap-2 pt-4">
-        <Button
-          type="submit"
-          disabled={isLoading}
-        >
+        <Button type="submit" disabled={isLoading}>
           {isLoading ? 'Creating...' : 'Create Link'}
         </Button>
       </div>

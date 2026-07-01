@@ -21,6 +21,7 @@ Tailwind CSS is utility-first — use Tailwind's pre-built classes instead of wr
 ### Common Utilities
 
 **Spacing**:
+
 ```tsx
 <div className="m-4">         {/* margin: 1rem */}
 <div className="p-8">         {/* padding: 2rem */}
@@ -28,6 +29,7 @@ Tailwind CSS is utility-first — use Tailwind's pre-built classes instead of wr
 ```
 
 **Layout**:
+
 ```tsx
 <div className="flex">                    {/* display: flex */}
 <div className="flex justify-center">    {/* flex with center alignment */}
@@ -37,6 +39,7 @@ Tailwind CSS is utility-first — use Tailwind's pre-built classes instead of wr
 ```
 
 **Typography**:
+
 ```tsx
 <p className="text-sm">              {/* font-size: 0.875rem */}
 <p className="font-bold">            {/* font-weight: bold */}
@@ -45,6 +48,7 @@ Tailwind CSS is utility-first — use Tailwind's pre-built classes instead of wr
 ```
 
 **Colors**:
+
 ```tsx
 <div className="bg-blue-500">        {/* background-color: blue-500 */}
 <p className="text-red-600">         {/* color: red-600 */}
@@ -52,6 +56,7 @@ Tailwind CSS is utility-first — use Tailwind's pre-built classes instead of wr
 ```
 
 **Responsive Design**:
+
 ```tsx
 {/* Mobile first — base styles apply to all sizes */}
 <div className="w-full md:w-1/2 lg:w-1/3">
@@ -67,6 +72,7 @@ xl: 1280px
 ```
 
 **Hover & Interactive States**:
+
 ```tsx
 <button className="bg-blue-500 hover:bg-blue-600">
   {/* Background color changes on hover */}
@@ -80,6 +86,7 @@ xl: 1280px
 ```
 
 **Dark Mode**:
+
 ```tsx
 <div className="bg-white dark:bg-gray-900">
   {/* White in light mode, dark gray in dark mode */}
@@ -97,7 +104,7 @@ shadcn/ui components are **unstyled** by design — you customize them with Tail
 ### Using className Prop
 
 ```tsx
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 
 export function MyComponent() {
   return (
@@ -110,7 +117,7 @@ export function MyComponent() {
       <Button className="text-lg px-8 py-4">Large Button</Button>
       <Button className="bg-green-500 hover:bg-green-600">Custom Color</Button>
     </>
-  )
+  );
 }
 ```
 
@@ -119,18 +126,18 @@ export function MyComponent() {
 Use the `cn()` utility (from `@/lib/utils.ts`) to conditionally combine Tailwind classes:
 
 ```tsx
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface CustomButtonProps {
-  variant?: "primary" | "secondary"
-  isLoading?: boolean
+  variant?: "primary" | "secondary";
+  isLoading?: boolean;
 }
 
-export function CustomButton({ 
-  variant = "primary", 
+export function CustomButton({
+  variant = "primary",
   isLoading,
-  ...props 
+  ...props
 }: CustomButtonProps & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <Button
@@ -138,16 +145,17 @@ export function CustomButton({
         "px-4 py-2",
         variant === "primary" && "bg-blue-500 text-white",
         variant === "secondary" && "bg-gray-200 text-black",
-        isLoading && "opacity-50 cursor-not-allowed"
+        isLoading && "opacity-50 cursor-not-allowed",
       )}
       disabled={isLoading}
       {...props}
     />
-  )
+  );
 }
 ```
 
 The `cn()` function:
+
 - Merges multiple class strings
 - Removes duplicate classes
 - Handles conditional classes cleanly
@@ -156,6 +164,7 @@ The `cn()` function:
 ## Common shadcn/ui Components
 
 ### Button
+
 ```tsx
 import { Button } from "@/components/ui/button"
 
@@ -170,6 +179,7 @@ import { Button } from "@/components/ui/button"
 ```
 
 ### Input
+
 ```tsx
 import { Input } from "@/components/ui/input"
 
@@ -180,27 +190,41 @@ import { Input } from "@/components/ui/input"
 ```
 
 ### Card
+
 ```tsx
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 <Card>
   <CardHeader>
     <CardTitle>Title</CardTitle>
     <CardDescription>Subtitle</CardDescription>
   </CardHeader>
-  <CardContent>
-    Content goes here
-  </CardContent>
-</Card>
+  <CardContent>Content goes here</CardContent>
+</Card>;
 ```
 
 ### Form
+
 ```tsx
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
-import { useForm } from "react-hook-form"
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { useForm } from "react-hook-form";
 
 export function MyForm() {
-  const form = useForm()
+  const form = useForm();
 
   return (
     <Form {...form}>
@@ -222,14 +246,22 @@ export function MyForm() {
         <Button type="submit">Submit</Button>
       </form>
     </Form>
-  )
+  );
 }
 ```
 
 ### Dialog (Modal)
+
 ```tsx
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 <Dialog>
   <DialogTrigger asChild>
@@ -242,5 +274,5 @@ import { Button } from "@/components/ui/button"
     </DialogHeader>
     Dialog content here
   </DialogContent>
-</Dialog>
+</Dialog>;
 ```

@@ -7,6 +7,7 @@ applyTo:
 # Coding Standards & Conventions
 
 ## Language & Format
+
 - **Language**: TypeScript (strict mode enabled)
 - **Module System**: ES modules
 - **Code Style**: Follow ESLint configuration in `eslint.config.mjs`
@@ -17,6 +18,7 @@ applyTo:
   - Constants: SCREAMING_SNAKE_CASE (e.g., `MAX_URL_LENGTH`)
 
 ## TypeScript Best Practices
+
 - Always explicitly type function parameters and return values
 - Use interfaces for object shapes, types for unions/primitives
 - Avoid `any` — use `unknown` with type guards if necessary
@@ -24,6 +26,7 @@ applyTo:
 - Enable strict null checks in all code
 
 ## Component Standards
+
 - Use functional components with React hooks
 - Keep components focused and single-responsibility
 - Extract repetitive JSX into smaller components
@@ -31,6 +34,7 @@ applyTo:
 - Document complex props with JSDoc comments
 
 Example:
+
 ```typescript
 interface LinkFormProps {
   onSubmit: (url: string) => Promise<void>;
@@ -48,6 +52,7 @@ export function LinkForm({ onSubmit, isLoading = false }: LinkFormProps) {
 ```
 
 ## Function Organization
+
 - Place imports at top
 - Define types/interfaces next
 - Helper functions before main export
@@ -55,6 +60,7 @@ export function LinkForm({ onSubmit, isLoading = false }: LinkFormProps) {
 - One component per file (unless very tightly coupled)
 
 ## Error Handling
+
 - Always handle promises with try/catch in async functions
 - Return meaningful error messages to users
 - Log errors to console in development
@@ -62,12 +68,14 @@ export function LinkForm({ onSubmit, isLoading = false }: LinkFormProps) {
 - Use custom error types for domain-specific errors
 
 ## Comments & Documentation
+
 - Use JSDoc comments for exported functions and components
 - Inline comments only for non-obvious logic
 - Keep comments up-to-date with code changes
 - Avoid redundant comments that repeat the code
 
 ## Code Organization Patterns
+
 ```typescript
 // 1. Imports
 import { useCallback } from 'react';
@@ -94,13 +102,14 @@ export function MyComponent({ onAction }: MyComponentProps) {
 ```
 
 ## Imports Organization
+
 - Group imports: external libraries, then internal modules
 - Use path aliases: `@/components`, `@/db`, `@/lib`
 - Sort imports alphabetically within groups
 
 ```typescript
-import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/db';
-import { links } from '@/db/schema';
-import { generateShortCode } from '@/lib/utils';
+import { NextRequest, NextResponse } from "next/server";
+import { db } from "@/db";
+import { links } from "@/db/schema";
+import { generateShortCode } from "@/lib/utils";
 ```

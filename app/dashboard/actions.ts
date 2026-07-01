@@ -1,19 +1,19 @@
-'use server';
+"use server";
 
-import { auth } from '@clerk/nextjs/server';
-import { revalidatePath } from 'next/cache';
-import { z } from 'zod';
-import { createLink, updateLink, deleteLink } from '@/data/links';
+import { auth } from "@clerk/nextjs/server";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { createLink, updateLink, deleteLink } from "@/data/links";
 
 const createLinkSchema = z.object({
-  originalUrl: z.string().url('Please enter a valid URL'),
-  customSlug: z.string().min(3).max(20).optional().or(z.literal('')),
+  originalUrl: z.string().url("Please enter a valid URL"),
+  customSlug: z.string().min(3).max(20).optional().or(z.literal("")),
 });
 
 const updateLinkSchema = z.object({
   id: z.number(),
-  originalUrl: z.string().url('Please enter a valid URL').optional(),
-  customSlug: z.string().min(3).max(20).optional().or(z.literal('')),
+  originalUrl: z.string().url("Please enter a valid URL").optional(),
+  customSlug: z.string().min(3).max(20).optional().or(z.literal("")),
 });
 
 const deleteLinkSchema = z.object({
@@ -50,12 +50,12 @@ interface DeleteLinkResponse {
 }
 
 export async function createLinkAction(
-  input: CreateLinkInput
+  input: CreateLinkInput,
 ): Promise<CreateLinkResponse> {
   // Validate input
   const validated = createLinkSchema.safeParse(input);
   if (!validated.success) {
-    const firstError = validated.error.issues[0]?.message || 'Invalid input';
+    const firstError = validated.error.issues[0]?.message || "Invalid input";
     return {
       success: false,
       error: firstError,
@@ -67,7 +67,7 @@ export async function createLinkAction(
   if (!userId) {
     return {
       success: false,
-      error: 'You must be signed in to create a link',
+      error: "You must be signed in to create a link",
     };
   }
 
@@ -77,7 +77,7 @@ export async function createLinkAction(
       customSlug: validated.data.customSlug || undefined,
     });
 
-    revalidatePath('/dashboard');
+    revalidatePath("/dashboard");
 
     return {
       success: true,
@@ -89,7 +89,7 @@ export async function createLinkAction(
     };
   } catch (error) {
     const errorMessage =
-      error instanceof Error ? error.message : 'Failed to create link';
+      error instanceof Error ? error.message : "Failed to create link";
     return {
       success: false,
       error: errorMessage,
@@ -98,12 +98,12 @@ export async function createLinkAction(
 }
 
 export async function updateLinkAction(
-  input: UpdateLinkInput
+  input: UpdateLinkInput,
 ): Promise<UpdateLinkResponse> {
   // Validate input
   const validated = updateLinkSchema.safeParse(input);
   if (!validated.success) {
-    const firstError = validated.error.issues[0]?.message || 'Invalid input';
+    const firstError = validated.error.issues[0]?.message || "Invalid input";
     return {
       success: false,
       error: firstError,
@@ -115,7 +115,7 @@ export async function updateLinkAction(
   if (!userId) {
     return {
       success: false,
-      error: 'You must be signed in to update a link',
+      error: "You must be signed in to update a link",
     };
   }
 
@@ -125,7 +125,7 @@ export async function updateLinkAction(
       customSlug: validated.data.customSlug || undefined,
     });
 
-    revalidatePath('/dashboard');
+    revalidatePath("/dashboard");
 
     return {
       success: true,
@@ -137,7 +137,7 @@ export async function updateLinkAction(
     };
   } catch (error) {
     const errorMessage =
-      error instanceof Error ? error.message : 'Failed to update link';
+      error instanceof Error ? error.message : "Failed to update link";
     return {
       success: false,
       error: errorMessage,
@@ -146,14 +146,14 @@ export async function updateLinkAction(
 }
 
 export async function deleteLinkAction(
-  input: DeleteLinkInput
+  input: DeleteLinkInput,
 ): Promise<DeleteLinkResponse> {
   // Validate input
   const validated = deleteLinkSchema.safeParse(input);
   if (!validated.success) {
     return {
       success: false,
-      error: 'Invalid input',
+      error: "Invalid input",
     };
   }
 
@@ -162,21 +162,21 @@ export async function deleteLinkAction(
   if (!userId) {
     return {
       success: false,
-      error: 'You must be signed in to delete a link',
+      error: "You must be signed in to delete a link",
     };
   }
 
   try {
     await deleteLink(userId, validated.data.id);
 
-    revalidatePath('/dashboard');
+    revalidatePath("/dashboard");
 
     return {
       success: true,
     };
   } catch (error) {
     const errorMessage =
-      error instanceof Error ? error.message : 'Failed to delete link';
+      error instanceof Error ? error.message : "Failed to delete link";
     return {
       success: false,
       error: errorMessage,

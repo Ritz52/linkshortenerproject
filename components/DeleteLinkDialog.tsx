@@ -57,7 +57,8 @@ export function DeleteLinkDialog({
         <DialogHeader>
           <DialogTitle>Delete Link</DialogTitle>
           <DialogDescription>
-            Are you sure you want to delete the link "{shortCode}"? This action cannot be undone.
+            Are you sure you want to delete the link "{shortCode}"? This action
+            cannot be undone.
           </DialogDescription>
         </DialogHeader>
 

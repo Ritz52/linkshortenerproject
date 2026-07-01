@@ -30,7 +30,8 @@ export function CreateLinkDialog({}: CreateLinkDialogProps) {
         <DialogHeader>
           <DialogTitle>Create a Shortened Link</DialogTitle>
           <DialogDescription>
-            Enter the URL you want to shorten and optionally provide a custom short code.
+            Enter the URL you want to shorten and optionally provide a custom
+            short code.
           </DialogDescription>
         </DialogHeader>
         <CreateLinkForm onSuccess={handleSuccess} />

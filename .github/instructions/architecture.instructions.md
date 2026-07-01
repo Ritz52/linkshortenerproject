@@ -6,9 +6,11 @@ applyTo: **/*.ts, **/*.tsx, **/*.tsx, **/*.css
 # Project Architecture
 
 ## Project Overview
+
 This is a URL shortener application built with Next.js 16.2.6, TypeScript, and modern web technologies. It enables users to create short, memorable links that redirect to longer URLs.
 
 ## Directory Structure
+
 ```
 linkshortenerproject/
 ├── app/                          # Next.js App Router directory
@@ -42,6 +44,7 @@ linkshortenerproject/
 ## Data Flow
 
 ### Link Creation Flow
+
 1. User submits form with long URL
 2. Frontend validates input
 3. Sends POST request to `/api/shorten`
@@ -51,6 +54,7 @@ linkshortenerproject/
 7. User can copy/share shortened link
 
 ### Link Redirect Flow
+
 1. User accesses `[domain]/[shortCode]`
 2. Route matches `/api/redirect/[id]` dynamic route
 3. Database lookup for matching short link
@@ -58,6 +62,7 @@ linkshortenerproject/
 5. Redirects to original URL
 
 ## Architecture Principles
+
 - **Separation of Concerns**: UI, business logic, and database layers are distinct
 - **Type Safety**: Full TypeScript across the stack for compile-time safety
 - **Component-Based**: Reusable, composable React components

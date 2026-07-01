@@ -15,7 +15,9 @@ Never build custom button, input, dialog, card, or other UI components. shadcn/u
 ## UI Component Organization
 
 ### shadcn/ui Components
+
 Located in `components/ui/` — these are pre-built, production-ready components imported from shadcn/ui. Examples:
+
 - `button`, `input`, `form`, `dialog`, `card`, `dropdown-menu`, `navigation-menu`
 - `sheet`, `tabs`, `toast`, `tooltip`, `badge`, `avatar`
 - `accordion`, `alert`, `popover`, `select`, `checkbox`, `radio-group`
@@ -23,8 +25,8 @@ Located in `components/ui/` — these are pre-built, production-ready components
 **Usage**: Import and use directly in your feature components.
 
 ```tsx
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function MyFeature() {
   return (
@@ -36,14 +38,16 @@ export function MyFeature() {
         <Button>Click me</Button>
       </CardContent>
     </Card>
-  )
+  );
 }
 ```
 
 ### Feature Components
+
 Located in `components/` (root level) — domain-specific, application-logic components that **compose shadcn/ui components**.
 
 Examples:
+
 - `LinkForm.tsx` — form for creating links (uses `Form`, `Input`, `Button` from shadcn/ui)
 - `LinkStats.tsx` — displays link statistics (uses `Card`, `Badge` from shadcn/ui)
 - `LinkList.tsx` — renders list of links (composes `Card`, `Button`, `DropdownMenu` from shadcn/ui)
@@ -52,22 +56,27 @@ Examples:
 
 ```tsx
 // ✅ GOOD: Feature component composing shadcn/ui
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export function LinkForm({ onSubmit }: { onSubmit: (url: string) => void }) {
-  const [url, setUrl] = useState("")
-  
+  const [url, setUrl] = useState("");
+
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSubmit(url) }}>
-      <Input 
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit(url);
+      }}
+    >
+      <Input
         value={url}
         onChange={(e) => setUrl(e.target.value)}
         placeholder="Enter URL"
       />
       <Button type="submit">Create Link</Button>
     </form>
-  )
+  );
 }
 ```
 
@@ -80,39 +89,49 @@ export function LinkForm({ onSubmit }: { onSubmit: (url: string) => void }) {
       <input className="border px-2 py-1" />
       <div className="bg-blue-500 text-white px-4 py-2">Create</div>
     </div>
-  )
+  );
 }
 ```
 
 ## Component Props Patterns
 
 ### Type-Safe Props
+
 Always define explicit TypeScript interfaces for component props:
 
 ```tsx
 interface LinkCardProps {
-  id: string
-  shortUrl: string
-  originalUrl: string
-  clicks: number
-  onDelete: (id: string) => void
+  id: string;
+  shortUrl: string;
+  originalUrl: string;
+  clicks: number;
+  onDelete: (id: string) => void;
 }
 
-export function LinkCard({ id, shortUrl, originalUrl, clicks, onDelete }: LinkCardProps) {
+export function LinkCard({
+  id,
+  shortUrl,
+  originalUrl,
+  clicks,
+  onDelete,
+}: LinkCardProps) {
   return (
     <Card>
       <CardContent>
         <p>{shortUrl}</p>
         <p className="text-sm text-gray-500">{originalUrl}</p>
         <p>Clicks: {clicks}</p>
-        <Button variant="destructive" onClick={() => onDelete(id)}>Delete</Button>
+        <Button variant="destructive" onClick={() => onDelete(id)}>
+          Delete
+        </Button>
       </CardContent>
     </Card>
-  )
+  );
 }
 ```
 
 ### Variant Props with Tailwind
+
 Use shadcn/ui's variant system (via `cn()` utility) rather than creating new props:
 
 ```tsx
@@ -127,6 +146,7 @@ Use shadcn/ui's variant system (via `cn()` utility) rather than creating new pro
 ## Client vs Server Components
 
 ### Client Components ("use client")
+
 - Handle user interaction and real-time state
 - Use React hooks (`useState`, `useEffect`, `useContext`)
 - Use Clerk hooks for authentication (`useAuth`, `useUser`)
@@ -135,6 +155,7 @@ Use shadcn/ui's variant system (via `cn()` utility) rather than creating new pro
 **When to use**: Form components, interactive UI, conditional rendering based on user interaction
 
 ### Server Components (Default)
+
 - Render on the server, send HTML to client
 - Access databases and server APIs directly
 - Cannot use hooks or event handlers
@@ -145,6 +166,7 @@ Use shadcn/ui's variant system (via `cn()` utility) rather than creating new pro
 ## React Hooks Best Practices
 
 ### Common Hooks
+
 - `useState` — manage component state
 - `useEffect` — side effects (data fetching, subscriptions)
 - `useCallback` — memoize functions
@@ -152,6 +174,7 @@ Use shadcn/ui's variant system (via `cn()` utility) rather than creating new pro
 - `useRef` — access DOM elements directly (avoid when possible)
 
 ### Clerk Authentication Hooks (Client Components Only)
+
 - `useAuth()` — get `userId`, `sessionId`, `getToken()`
 - `useUser()` — get full user object with metadata
 - `useClerk()` — access sign out and other Clerk methods
@@ -159,6 +182,7 @@ Use shadcn/ui's variant system (via `cn()` utility) rather than creating new pro
 ## Accessibility Standards
 
 ### Semantic HTML
+
 Always use semantic HTML elements from shadcn/ui:
 
 ```tsx
@@ -172,6 +196,7 @@ Always use semantic HTML elements from shadcn/ui:
 ```
 
 ### ARIA Labels
+
 Add labels for screen readers:
 
 ```tsx
@@ -179,18 +204,21 @@ Add labels for screen readers:
   <TrashIcon className="w-4 h-4" />
 </Button>
 
-<Input 
+<Input
   aria-label="Enter your URL"
   placeholder="https://example.com"
 />
 ```
 
 ### Keyboard Navigation
+
 shadcn/ui components include keyboard support by default. Ensure:
+
 - Buttons and interactive elements are focusable (Tab key)
 - Form inputs accept keyboard input
 - Modals are dismissible with Escape key
 - No keyboard traps
 
 ### Color Contrast
+
 shadcn/ui uses Tailwind CSS utilities that maintain WCAG AA contrast standards. When customizing with Tailwind, verify contrast ratios.

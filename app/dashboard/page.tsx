@@ -1,15 +1,15 @@
-import { auth } from '@clerk/nextjs/server';
-import { redirect } from 'next/navigation';
-import { getUserLinks } from '@/data/links';
-import { LinksList } from '@/components/LinksList';
-import { CreateLinkDialog } from '@/components/CreateLinkDialog';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+import { getUserLinks } from "@/data/links";
+import { LinksList } from "@/components/LinksList";
+import { CreateLinkDialog } from "@/components/CreateLinkDialog";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default async function Dashboard() {
   const { userId } = await auth();
 
   if (!userId) {
-    redirect('/');
+    redirect("/");
   }
 
   const links = await getUserLinks(userId);

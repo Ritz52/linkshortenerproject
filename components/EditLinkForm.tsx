@@ -76,7 +76,9 @@ export function EditLinkForm({ link, onSuccess }: EditLinkFormProps) {
           type="url"
           placeholder="https://example.com/long-url"
           value={originalUrl}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setOriginalUrl(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setOriginalUrl(e.target.value)
+          }
           disabled={isLoading}
         />
       </div>
@@ -89,20 +91,17 @@ export function EditLinkForm({ link, onSuccess }: EditLinkFormProps) {
           type="text"
           placeholder="my-link"
           value={customSlug}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomSlug(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setCustomSlug(e.target.value)
+          }
           disabled={isLoading}
           maxLength={20}
         />
-        <p className="text-xs text-gray-500">
-          3-20 characters
-        </p>
+        <p className="text-xs text-gray-500">3-20 characters</p>
       </div>
 
       <div className="flex justify-end gap-2 pt-4">
-        <Button
-          type="submit"
-          disabled={isLoading}
-        >
+        <Button type="submit" disabled={isLoading}>
           {isLoading ? 'Saving...' : 'Save Changes'}
         </Button>
       </div>

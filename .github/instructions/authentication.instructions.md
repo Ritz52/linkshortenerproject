@@ -14,12 +14,14 @@ This application uses **Clerk** for all authentication. No other authentication 
 ## Authentication Flow
 
 ### Homepage (`/`)
+
 - If user is **not logged in**: Show homepage with sign in/up options
 - If user is **logged in**: Redirect to `/dashboard`
   - Use `<SignedIn>` wrapper to detect logged-in state
   - Use `redirect()` from Next.js to send to `/dashboard`
 
 ### Dashboard (`/dashboard`)
+
 - **Protected route** — requires user to be logged in
 - Use middleware or `<SignedIn>` wrapper to enforce protection
 - 401 Unauthorized if not authenticated
@@ -36,19 +38,25 @@ This application uses **Clerk** for all authentication. No other authentication 
 Use these Clerk hooks in client components (marked with `'use client'`):
 
 ### `useAuth()`
+
 Returns authentication state and methods:
+
 ```typescript
 const { isSignedIn, userId, sessionId } = useAuth();
 ```
 
 ### `useUser()`
+
 Returns current user object with metadata:
+
 ```typescript
 const { user, isLoaded } = useUser();
 ```
 
 ### `useClerk()`
+
 Returns Clerk instance for manual sign-out:
+
 ```typescript
 const { signOut } = useClerk();
 ```
@@ -58,11 +66,11 @@ const { signOut } = useClerk();
 In API routes and server components, use `auth()`:
 
 ```typescript
-import { auth } from '@clerk/nextjs/server';
+import { auth } from "@clerk/nextjs/server";
 
 const { userId } = await auth();
 if (!userId) {
-  return Response.json({ error: 'Unauthorized' }, { status: 401 });
+  return Response.json({ error: "Unauthorized" }, { status: 401 });
 }
 ```
 
@@ -71,10 +79,11 @@ if (!userId) {
 Middleware should verify authentication before allowing access to protected routes.
 
 Use Clerk's middleware integration:
-```typescript
-import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
-const isProtectedRoute = createRouteMatcher(['/dashboard(.*)']);
+```typescript
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+
+const isProtectedRoute = createRouteMatcher(["/dashboard(.*)"]);
 
 export default clerkMiddleware(async (auth, req) => {
   if (isProtectedRoute(req)) {
@@ -86,6 +95,7 @@ export default clerkMiddleware(async (auth, req) => {
 ## Component Patterns
 
 ### Protected Client Component
+
 ```typescript
 'use client';
 import { useAuth } from '@clerk/nextjs';
@@ -102,6 +112,7 @@ export default function ProtectedPage() {
 ```
 
 ### Homepage with Redirect
+
 ```typescript
 'use client';
 import { useAuth } from '@clerk/nextjs';
@@ -124,13 +135,14 @@ export default function HomePage() {
 ```
 
 ### Sign Out Button
+
 ```typescript
 'use client';
 import { useClerk } from '@clerk/nextjs';
 
 export function SignOutButton() {
   const { signOut } = useClerk();
-  
+
   return (
     <button onClick={() => signOut({ redirectUrl: '/' })}>
       Sign Out
@@ -155,6 +167,7 @@ Use these ready-made Clerk components instead of building custom auth UI:
 ## Environment Variables
 
 Required in `.env.local`:
+
 ```
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_key
 CLERK_SECRET_KEY=your_secret

@@ -62,10 +62,10 @@ interface CreateLinkRequest {
 Define validation schema **before** the server action:
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 const createLinkSchema = z.object({
-  originalUrl: z.string().url('Must be a valid URL'),
+  originalUrl: z.string().url("Must be a valid URL"),
   customSlug: z.string().min(3).max(20).optional(),
   description: z.string().max(500).optional(),
 });
@@ -74,23 +74,23 @@ const createLinkSchema = z.object({
 ### 3. Implement Server Action
 
 ```typescript
-'use server';
+"use server";
 
-import { auth } from '@clerk/nextjs/server';
-import { createLink } from '@/data/links';
-import { createLinkSchema } from './schema';
+import { auth } from "@clerk/nextjs/server";
+import { createLink } from "@/data/links";
+import { createLinkSchema } from "./schema";
 
 export async function createLinkAction(data: CreateLinkRequest) {
   // 1. Validate input
   const validated = createLinkSchema.safeParse(data);
   if (!validated.success) {
-    return { error: 'Invalid input', details: validated.error.flatten() };
+    return { error: "Invalid input", details: validated.error.flatten() };
   }
 
   // 2. Check authentication
   const { userId } = await auth();
   if (!userId) {
-    return { error: 'Unauthorized: Please sign in' };
+    return { error: "Unauthorized: Please sign in" };
   }
 
   try {
@@ -98,8 +98,8 @@ export async function createLinkAction(data: CreateLinkRequest) {
     const result = await createLink(userId, validated.data);
     return { success: true, data: result };
   } catch (error) {
-    console.error('Failed to create link:', error);
-    return { error: 'Failed to create link' };
+    console.error("Failed to create link:", error);
+    return { error: "Failed to create link" };
   }
 }
 ```
@@ -173,6 +173,7 @@ Database
 ## Error Handling
 
 **Server actions MUST NEVER throw errors.** Always catch errors and return them in the response object. This ensures:
+
 - Client-side error handling is predictable
 - No unhandled promise rejections
 - Clear separation between validation errors, auth errors, and server errors
@@ -180,10 +181,10 @@ Database
 ```typescript
 try {
   const result = await createLink(userId, validated.data);
-  return { success: true, data: result };  // ✅ Return success
+  return { success: true, data: result }; // ✅ Return success
 } catch (error) {
-  console.error('Failed to create link:', error);
-  return { error: 'Failed to create link' };  // ✅ Return error, never throw
+  console.error("Failed to create link:", error);
+  return { error: "Failed to create link" }; // ✅ Return error, never throw
 }
 ```
 
@@ -211,12 +212,12 @@ Database helpers are pure functions that wrap Drizzle queries:
 
 ```typescript
 // data/links.ts
-import { db } from '@/db';
-import { links } from '@/db/schema';
+import { db } from "@/db";
+import { links } from "@/db/schema";
 
 export async function createLink(
   userId: string,
-  data: { originalUrl: string; customSlug?: string; description?: string }
+  data: { originalUrl: string; customSlug?: string; description?: string },
 ) {
   const result = await db
     .insert(links)
@@ -243,11 +244,11 @@ See [Implementation Pattern](#implementation-pattern) above for full example.
 ### Updating a Link
 
 ```typescript
-'use server';
+"use server";
 
-import { auth } from '@clerk/nextjs/server';
-import { updateLink } from '@/data/links';
-import { z } from 'zod';
+import { auth } from "@clerk/nextjs/server";
+import { updateLink } from "@/data/links";
+import { z } from "zod";
 
 const updateLinkSchema = z.object({
   id: z.string().uuid(),
@@ -256,25 +257,23 @@ const updateLinkSchema = z.object({
   description: z.string().max(500).optional(),
 });
 
-export async function updateLinkAction(
-  data: z.infer<typeof updateLinkSchema>
-) {
+export async function updateLinkAction(data: z.infer<typeof updateLinkSchema>) {
   const validated = updateLinkSchema.safeParse(data);
   if (!validated.success) {
-    return { error: 'Invalid input', details: validated.error.flatten() };
+    return { error: "Invalid input", details: validated.error.flatten() };
   }
 
   const { userId } = await auth();
   if (!userId) {
-    return { error: 'Unauthorized' };
+    return { error: "Unauthorized" };
   }
 
   try {
     const result = await updateLink(userId, validated.data);
     return { success: true, data: result };
   } catch (error) {
-    console.error('Failed to update link:', error);
-    return { error: 'Failed to update link' };
+    console.error("Failed to update link:", error);
+    return { error: "Failed to update link" };
   }
 }
 ```
@@ -282,11 +281,11 @@ export async function updateLinkAction(
 ### Deleting a Link
 
 ```typescript
-'use server';
+"use server";
 
-import { auth } from '@clerk/nextjs/server';
-import { deleteLink } from '@/data/links';
-import { z } from 'zod';
+import { auth } from "@clerk/nextjs/server";
+import { deleteLink } from "@/data/links";
+import { z } from "zod";
 
 const deleteLinkSchema = z.object({
   id: z.string().uuid(),
@@ -295,20 +294,20 @@ const deleteLinkSchema = z.object({
 export async function deleteLinkAction(data: z.infer<typeof deleteLinkSchema>) {
   const validated = deleteLinkSchema.safeParse(data);
   if (!validated.success) {
-    return { error: 'Invalid input' };
+    return { error: "Invalid input" };
   }
 
   const { userId } = await auth();
   if (!userId) {
-    return { error: 'Unauthorized' };
+    return { error: "Unauthorized" };
   }
 
   try {
     await deleteLink(userId, validated.data.id);
     return { success: true };
   } catch (error) {
-    console.error('Failed to delete link:', error);
-    return { error: 'Failed to delete link' };
+    console.error("Failed to delete link:", error);
+    return { error: "Failed to delete link" };
   }
 }
 ```
@@ -316,6 +315,7 @@ export async function deleteLinkAction(data: z.infer<typeof deleteLinkSchema>) {
 ## Common Mistakes to Avoid
 
 ❌ **Don't**: Throw errors from server actions
+
 ```typescript
 // ❌ WRONG: Throwing errors
 export async function action(data: LinkData) {
@@ -323,12 +323,13 @@ export async function action(data: LinkData) {
     const result = await createLink(userId, data);
     return { success: true, data: result };
   } catch (error) {
-    throw new Error('Failed to create link');  // ❌ NEVER THROW
+    throw new Error("Failed to create link"); // ❌ NEVER THROW
   }
 }
 ```
 
 ✅ **Do**: Return errors in the response object
+
 ```typescript
 // ✅ CORRECT: Return errors
 export async function action(data: LinkData) {
@@ -336,13 +337,14 @@ export async function action(data: LinkData) {
     const result = await createLink(userId, data);
     return { success: true, data: result };
   } catch (error) {
-    console.error('Failed to create link:', error);
-    return { error: 'Failed to create link' };  // ✅ ALWAYS RETURN
+    console.error("Failed to create link:", error);
+    return { error: "Failed to create link" }; // ✅ ALWAYS RETURN
   }
 }
 ```
 
 ❌ **Don't**: Call server actions from server components
+
 ```typescript
 // ❌ WRONG: Can't call server actions from server components
 export default function Page() {
@@ -351,6 +353,7 @@ export default function Page() {
 ```
 
 ✅ **Do**: Call server actions from client components
+
 ```typescript
 // ✅ CORRECT
 'use client';
@@ -364,22 +367,25 @@ export default function Page() {
 ```
 
 ❌ **Don't**: Pass `FormData` directly or use `FormData` type
+
 ```typescript
 // ❌ WRONG
-export async function action(data: FormData) { }
+export async function action(data: FormData) {}
 ```
 
 ✅ **Do**: Define explicit TypeScript types
+
 ```typescript
 // ✅ CORRECT
 interface LinkData {
   originalUrl: string;
   customSlug?: string;
 }
-export async function action(data: LinkData) { }
+export async function action(data: LinkData) {}
 ```
 
 ❌ **Don't**: Use Drizzle queries directly in server actions
+
 ```typescript
 // ❌ WRONG
 export async function action(data: LinkData) {
@@ -388,6 +394,7 @@ export async function action(data: LinkData) {
 ```
 
 ✅ **Do**: Use database helper functions
+
 ```typescript
 // ✅ CORRECT
 export async function action(data: LinkData) {

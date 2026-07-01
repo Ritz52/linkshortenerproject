@@ -24,5 +24,5 @@ export const links = pgTable(
   (table) => [
     index('idx_short_code').on(table.shortCode),
     index('idx_user_id').on(table.userId),
-  ]
+  ],
 );

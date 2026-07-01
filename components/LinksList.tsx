@@ -52,10 +52,11 @@ export function LinksList({ links }: LinksListProps) {
                     {link.originalUrl}
                   </p>
                   <p className="text-xs text-gray-500 mt-2">
-                    Created: {new Date(link.createdAt).toLocaleDateString('en-US', {
+                    Created:{' '}
+                    {new Date(link.createdAt).toLocaleDateString('en-US', {
                       year: 'numeric',
                       month: 'short',
-                      day: 'numeric'
+                      day: 'numeric',
                     })}
                   </p>
                 </div>
@@ -99,7 +100,9 @@ export function LinksList({ links }: LinksListProps) {
       {deletingLinkId !== null && (
         <DeleteLinkDialog
           linkId={deletingLinkId}
-          shortCode={links.find((l) => l.id === deletingLinkId)?.shortCode || ''}
+          shortCode={
+            links.find((l) => l.id === deletingLinkId)?.shortCode || ''
+          }
           open={deletingLinkId !== null}
           onOpenChange={(open) => !open && setDeletingLinkId(null)}
         />
