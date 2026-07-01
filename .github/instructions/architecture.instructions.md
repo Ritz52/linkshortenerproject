@@ -1,3 +1,8 @@
+---
+description: This file describes the overall architecture of the URL shortener project.
+applyTo: **/*.ts, **/*.tsx, **/*.tsx, **/*.css
+---
+
 # Project Architecture
 
 ## Project Overview

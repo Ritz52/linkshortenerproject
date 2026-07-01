@@ -1,3 +1,8 @@
+---
+description: Read this before implementing or modifying authentication in the project.
+applyTo: **/*.ts, **/*.tsx
+---
+
 # Authentication with Clerk
 
 This application uses **Clerk** for all authentication. No other authentication methods should be used.

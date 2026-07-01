@@ -1,3 +1,8 @@
+---
+description: This file describes the API route structure and backend patterns for the project.
+applyTo: **/*.ts, **/*.tsx
+---
+
 # API Routes & Backend Patterns
 
 ## API Route Structure

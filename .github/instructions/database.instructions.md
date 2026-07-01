@@ -1,3 +1,11 @@
+---
+description: Database schema and Drizzle ORM patterns for database operations
+applyTo:
+  - "db/**"
+  - "**/schema*"
+  - "drizzle/**"
+---
+
 # Database Schema & Drizzle ORM
 
 ## Database Setup

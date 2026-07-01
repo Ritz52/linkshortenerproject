@@ -4,12 +4,6 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-# ⚠️ CRITICAL RULE: ALWAYS READ DOCUMENTATION FIRST
-
-**Before writing ANY code, you MUST read the relevant individual documentation files in the `/docs` directory.** Do not skip this step. Do not assume you know how things work. The documentation contains essential patterns, conventions, and requirements specific to this project. Reading the wrong doc first or skipping docs entirely will result in code that doesn't follow project standards.
-
----
-
 # Link Shortener - Agent Instructions
 
 This document provides comprehensive guidelines for LLMs (including GitHub Copilot) working on the Link Shortener project. All guidelines are organized in separate documentation files in the `/docs` directory.
@@ -27,7 +21,7 @@ This document provides comprehensive guidelines for LLMs (including GitHub Copil
 
 Navigate to these files for detailed guidance on specific topics:
 
-### 1. [Architecture & Project Structure](/docs/architecture.md)
+### 1. [Architecture & Project Structure](.github/instructions/architecture.md)
 - Project overview and directory structure
 - Data flow diagrams
 - System architecture principles
@@ -35,7 +29,7 @@ Navigate to these files for detailed guidance on specific topics:
 
 **When to read**: Before starting work on a new feature or component
 
-### 2. [Coding Standards & Conventions](/docs/coding-standards.md)
+### 2. [Coding Standards & Conventions](.github/instructions/coding-standards.md)
 - TypeScript best practices
 - Component organization patterns
 - Error handling strategies
@@ -44,7 +38,7 @@ Navigate to these files for detailed guidance on specific topics:
 
 **When to read**: Before writing any code for this project
 
-### 3. [Database Schema & Drizzle ORM](/docs/database.md)
+### 3. [Database Schema & Drizzle ORM](.github/instructions/database.md)
 - Database structure and tables
 - Drizzle ORM patterns and usage
 - Query examples (insert, select, update, delete)
@@ -53,7 +47,7 @@ Navigate to these files for detailed guidance on specific topics:
 
 **When to read**: When working with database operations or schema changes
 
-### 4. [Component Architecture & Patterns](/docs/components.md)
+### 4. [Component Architecture & Patterns](.github/instructions/components.md)
 - UI component organization (shadcn/ui vs feature components)
 - Component props patterns
 - Client vs Server components guidance
@@ -62,7 +56,7 @@ Navigate to these files for detailed guidance on specific topics:
 
 **When to read**: When creating or modifying React components
 
-### 5. [Authentication with Clerk](/docs/authentication.md)
+### 5. [Authentication with Clerk](.github/instructions/authentication.md)
 - Clerk setup and configuration
 - Client-side auth hooks (useAuth, useUser, useClerk)
 - Server-side authentication in API routes
@@ -72,7 +66,7 @@ Navigate to these files for detailed guidance on specific topics:
 
 **When to read**: When implementing authentication, protecting routes, or managing user sessions
 
-### 6. [Styling & UI Components](/docs/styling.md)
+### 6. [Styling & UI Components](.github/instructions/styling.md)
 - Tailwind CSS utility-first approach
 - shadcn/ui component library usage
 - Responsive design patterns
@@ -83,7 +77,7 @@ Navigate to these files for detailed guidance on specific topics:
 
 **When to read**: When styling components or creating new UI elements
 
-### 7. [API Routes & Backend Patterns](/docs/api-routes.md)
+### 7. [API Routes & Backend Patterns](.github/instructions/api-routes.md)
 - Route handler structure and patterns
 - Dynamic route handlers with parameters
 - HTTP method handlers (GET, POST, PUT, DELETE)
@@ -130,27 +124,27 @@ Navigate to these files for detailed guidance on specific topics:
 
 | Task | Reference |
 |------|-----------|
-| Create a new component | [Components](/docs/components.md) + [Styling](/docs/styling.md) |
-| Add an API endpoint | [API Routes](/docs/api-routes.md) + [Database](/docs/database.md) |
-| Protect a route | [Authentication](/docs/authentication.md) |
-| Style a component | [Styling](/docs/styling.md) |
-| Work with database | [Database](/docs/database.md) |
-| Understand project structure | [Architecture](/docs/architecture.md) |
-| Follow code style | [Coding Standards](/docs/coding-standards.md) |
+| Create a new component | [Components](.github/instructions/components.md) + [Styling](.github/instructions/styling.md) |
+| Add an API endpoint | [API Routes](.github/instructions/api-routes.md) + [Database](.github/instructions/database.md) |
+| Protect a route | [Authentication](.github/instructions/authentication.md) |
+| Style a component | [Styling](.github/instructions/styling.md) |
+| Work with database | [Database](.github/instructions/database.md) |
+| Understand project structure | [Architecture](.github/instructions/architecture.md) |
+| Follow code style | [Coding Standards](.github/instructions/coding-standards.md) |
 
 ## Code Examples
 
 ### Creating a Protected API Route
-See [API Routes - Auth in API Routes](/docs/api-routes.md#auth-in-api-routes)
+See [API Routes - Auth in API Routes](.github/instructions/api-routes.md#auth-in-api-routes)
 
 ### Building a Styled Component
-See [Components - Feature Components](/docs/components.md#feature-components) + [Styling](/docs/styling.md#using-components)
+See [Components - Feature Components](.github/instructions/components.md#feature-components) + [Styling](.github/instructions/styling.md#using-components)
 
 ### Database Query with User Scope
-See [Database - Select Records](/docs/database.md#select-records)
+See [Database - Select Records](.github/instructions/database.md#select-records)
 
 ### Client Component with Authentication
-See [Authentication - useAuth Hook](/docs/authentication.md#useauth-hook-client-components-only)
+See [Authentication - useAuth Hook](.github/instructions/authentication.md#useauth-hook-client-components-only)
 
 ## Testing Checklist
 
@@ -168,16 +162,16 @@ Before submitting code, verify:
 
 ## Getting Started
 
-**DO NOT SKIP DOCUMENTATION READING.** Every task requires reading at least one doc file first. Follow these steps in order:
+Every task requires reading at least one doc file first. Follow these steps in order:
 
-1. **Read [Coding Standards](/docs/coding-standards.md) FIRST** — Every code change must follow these standards
+1. **Read [Coding Standards](.github/instructions/coding-standards.md) FIRST** — Every code change must follow these standards
 2. **Read the relevant documentation file for your task:**
-   - Building components → [Components](/docs/components.md)
-   - Adding API endpoints → [API Routes](/docs/api-routes.md)
-   - Database work → [Database](/docs/database.md)
-   - Authentication → [Authentication](/docs/authentication.md)
-   - Styling → [Styling](/docs/styling.md)
-   - Understanding architecture → [Architecture](/docs/architecture.md)
+   - Building components → [Components](.github/instructions/components.md)
+   - Adding API endpoints → [API Routes](.github/instructions/api-routes.md)
+   - Database work → [Database](.github/instructions/database.md)
+   - Authentication → [Authentication](.github/instructions/authentication.md)
+   - Styling → [Styling](.github/instructions/styling.md)
+   - Understanding architecture → [Architecture](.github/instructions/architecture.md)
 3. **ONLY THEN** write code following the patterns and conventions you learned
 4. **Verify** your code matches the standards from step 1
 
@@ -210,7 +204,7 @@ npx drizzle-kit migrate     # Apply migrations
 
 ## Getting Help
 
-1. Check the relevant documentation file in `/docs`
+1. Check the relevant documentation file in `.github/instructions`
 2. Search for examples within this file
 3. Review existing code in the project
 4. Check Next.js docs for framework-specific questions

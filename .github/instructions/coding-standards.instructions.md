@@ -1,3 +1,9 @@
+---
+description: Coding standards and conventions for all TypeScript/TSX files
+applyTo:
+  - "**/*.{ts,tsx}"
+---
+
 # Coding Standards & Conventions
 
 ## Language & Format
