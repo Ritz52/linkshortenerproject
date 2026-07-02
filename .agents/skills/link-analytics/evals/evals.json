@@ -1,0 +1,23 @@
+{
+  "skill_name": "link-analytics",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use the database URL from the local .env file to create a bar chart of links created per month over the last 12 months and save it as a PNG.",
+      "expected_output": "A PNG chart file showing monthly totals for the past 12 months based on actual database data.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Plot the number of links created each month during the last year from the app database and export the figure as an image.",
+      "expected_output": "A PNG image with month labels on the x-axis and link counts on the y-axis.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Generate a monthly link-creation chart from the current project database using the environment connection string and save the result as a PNG.",
+      "expected_output": "A PNG chart file created from real query results in the links table.",
+      "files": []
+    }
+  ]
+}

@@ -4,16 +4,33 @@ import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createLink, updateLink, deleteLink } from "@/data/links";
+import { isSafeHttpUrl } from "@/lib/security";
+
+const urlSchema = z
+  .string()
+  .min(1)
+  .refine(isSafeHttpUrl, "Please enter a valid http:// or https:// URL");
+
+const customSlugSchema = z
+  .string()
+  .min(3)
+  .max(20)
+  .regex(
+    /^[A-Za-z0-9_-]+$/,
+    "Custom slug may only contain letters, numbers, hyphens, and underscores",
+  )
+  .optional()
+  .or(z.literal(""));
 
 const createLinkSchema = z.object({
-  originalUrl: z.string().url("Please enter a valid URL"),
-  customSlug: z.string().min(3).max(20).optional().or(z.literal("")),
+  originalUrl: urlSchema,
+  customSlug: customSlugSchema,
 });
 
 const updateLinkSchema = z.object({
   id: z.number(),
-  originalUrl: z.string().url("Please enter a valid URL").optional(),
-  customSlug: z.string().min(3).max(20).optional().or(z.literal("")),
+  originalUrl: urlSchema.optional(),
+  customSlug: customSlugSchema,
 });
 
 const deleteLinkSchema = z.object({
@@ -88,11 +105,10 @@ export async function createLinkAction(
       },
     };
   } catch (error) {
-    const errorMessage =
-      error instanceof Error ? error.message : "Failed to create link";
+    console.error("createLinkAction error:", error);
     return {
       success: false,
-      error: errorMessage,
+      error: "Unable to create link. Please try again.",
     };
   }
 }
@@ -136,11 +152,10 @@ export async function updateLinkAction(
       },
     };
   } catch (error) {
-    const errorMessage =
-      error instanceof Error ? error.message : "Failed to update link";
+    console.error("updateLinkAction error:", error);
     return {
       success: false,
-      error: errorMessage,
+      error: "Unable to update link. Please try again.",
     };
   }
 }
@@ -175,11 +190,10 @@ export async function deleteLinkAction(
       success: true,
     };
   } catch (error) {
-    const errorMessage =
-      error instanceof Error ? error.message : "Failed to delete link";
+    console.error("deleteLinkAction error:", error);
     return {
       success: false,
-      error: errorMessage,
+      error: "Unable to delete link. Please try again.",
     };
   }
 }
